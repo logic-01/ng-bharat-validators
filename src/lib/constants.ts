@@ -1,4 +1,4 @@
-
+import {ValidatorName} from './types';
 
 // ─────────────────────────────────────────────────────────
 // SECURITY LIMIT
@@ -107,7 +107,7 @@ export const DL_REGEX_2 = /^[A-Z]{2}-[0-9]{2}[0-9]{11}$/;
 // All user-facing messages in one place.
 // Change the message here — it updates everywhere.
 // ─────────────────────────────────────────────────────────
-export const MESSAGES: Record<string, string> = {
+export const MESSAGES: Record<ValidatorName, string> = {
   pan:            'Invalid PAN number. Format: ABCDE1234F',
   aadhaar:        'Invalid Aadhaar. Must be 12 digits starting with 2–9',
   gstin:          'Invalid GSTIN. Format: 27ABCDE1234F1Z5',

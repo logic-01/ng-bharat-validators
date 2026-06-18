@@ -13,10 +13,11 @@ import {
   isValidUPI,
   isValidDrivingLicense,
 } from './validators.raw';
+import {ValidationFn, ValidatorName} from "./types";
 
 function makeValidator(
-  key: string,
-  fn: (v: unknown) => boolean
+  key: ValidatorName,
+  fn: ValidationFn
 ): ValidatorFn {
   return (control: AbstractControl): ValidationErrors | null => {
     if (!control.value) return null;
@@ -32,17 +33,17 @@ function makeValidator(
   };
 }
 
-export const panValidator         = (): ValidatorFn => makeValidator('pan', isValidPAN);
-export const aadhaarValidator     = (): ValidatorFn => makeValidator('aadhaar', isValidAadhaar);
-export const gstinValidator       = (): ValidatorFn => makeValidator('gstin', isValidGSTIN);
-export const ifscValidator        = (): ValidatorFn => makeValidator('ifsc', isValidIFSC);
-export const pincodeValidator     = (): ValidatorFn => makeValidator('pincode', isValidPincode);
-export const mobileValidator      = (): ValidatorFn => makeValidator('mobile', isValidIndianMobile);
-export const vehicleNumberValidator = (): ValidatorFn => makeValidator('vehicleNumber', isValidVehicleNumber);
-export const voterIdValidator     = (): ValidatorFn => makeValidator('voterId', isValidVoterID);
-export const passportValidator    = (): ValidatorFn => makeValidator('passport', isValidPassport);
-export const upiValidator         = (): ValidatorFn => makeValidator('upi', isValidUPI);
-export const drivingLicenseValidator = (): ValidatorFn => makeValidator('drivingLicense', isValidDrivingLicense);
+export const panValidator         = (customValidationFn?:ValidationFn): ValidatorFn => makeValidator('pan', customValidationFn ?? isValidPAN);
+export const aadhaarValidator     = (customValidationFn?: ValidationFn): ValidatorFn => makeValidator('aadhaar', customValidationFn ?? isValidAadhaar);
+export const gstinValidator       = (customValidationFn?: ValidationFn): ValidatorFn => makeValidator('gstin', customValidationFn ?? isValidGSTIN);
+export const ifscValidator        = (customValidationFn?: ValidationFn): ValidatorFn => makeValidator('ifsc', customValidationFn ?? isValidIFSC);
+export const pincodeValidator     = (customValidationFn?: ValidationFn): ValidatorFn => makeValidator('pincode', customValidationFn ?? isValidPincode);
+export const mobileValidator      = (customValidationFn?: ValidationFn): ValidatorFn => makeValidator('mobile', customValidationFn ?? isValidIndianMobile);
+export const vehicleNumberValidator= (customValidationFn?: ValidationFn): ValidatorFn => makeValidator('vehicleNumber', customValidationFn ?? isValidVehicleNumber);
+export const voterIdValidator     = (customValidationFn?: ValidationFn): ValidatorFn => makeValidator('voterId', customValidationFn ?? isValidVoterID);
+export const passportValidator    = (customValidationFn?: ValidationFn): ValidatorFn => makeValidator('passport', customValidationFn ?? isValidPassport);
+export const upiValidator         = (customValidationFn?: ValidationFn): ValidatorFn => makeValidator('upi', customValidationFn ?? isValidUPI);
+export const drivingLicenseValidator= (customValidationFn?: ValidationFn): ValidatorFn => makeValidator('drivingLicense', customValidationFn ?? isValidDrivingLicense);
 
 export const BharatValidators = {
   pan:            panValidator,

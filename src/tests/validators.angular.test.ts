@@ -43,3 +43,11 @@ describe('BharatValidators Angular — returns error object for invalid input', 
     expect(result!['ifsc'].value).toBeUndefined();
   });
 });
+
+describe('BharatValidators Angular — custom validation function', () => {
+  test('should accept and use a custom validation function', () => {
+    const customValidator = BharatValidators.pan((value: unknown) => value === 'ABCDE1234F');
+    expect(customValidator(ctrl('ABCDE1234F'))).toBeNull();
+    expect(customValidator(ctrl('INVALID'))).toEqual({ pan: { message: 'Invalid PAN number. Format: ABCDE1234F' } });
+  });
+});

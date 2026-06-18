@@ -22,3 +22,11 @@ export interface BharatValidationError {
   /** Human-readable message shown to the user */
   message: string;
 }
+
+export type ValidationFn = (v: unknown) => boolean;
+
+export type ValidatorName = financialValidatorName | personalValidatorName | miscValidatorName;
+
+type financialValidatorName = 'ifsc'|'upi'|'pan'|'gstin';
+type personalValidatorName = 'aadhaar'|'mobile'|'vehicleNumber'|'voterId'|'passport'|'drivingLicense';
+type miscValidatorName = 'pincode';
